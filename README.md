@@ -162,6 +162,7 @@ kb/                      # 数据层：Vuln/Dic/Payload + INDEX（rules/55、kb-
 templates/CLUEBOARD.template.md   # 单目标线索板模板（含 §8 同步日志）
 templates/TEAMMATE-SYNC.template.md # 子代理回灌块模板（HOST/PATH/KEY/DEAD/NEXT）
 tools/clueboard_sync_check.py     # 合板闸：未回灌/缺块/SYNC 晚于板 → 非零退出
+tools/layer_audit.py              # 层体检：七指标（docs/优化方案-v3.md §0）；--gate 入闸，--gate-all 全量
 hunts/<目标>/CLUEBOARD.md         # 运行时生成：线索板（跨轮记忆）
 docs/                    # ARCHITECTURE / MIGRATION / TRIGGER-MATRIX
 ```
@@ -225,6 +226,7 @@ docs/                    # ARCHITECTURE / MIGRATION / TRIGGER-MATRIX
 - **回灌块固定五行**：`HOST / PATH / KEY / DEAD / NEXT`，每行必须带证据相对路径；没新信息写 `N/A — 原因`。
 - **Lead 合板三闸**：抽查证据 → 写板 §0/§1/§2/§3/§4/§6/§7 → `§8 同步日志`记账。
 - **机械闸**：`python3 tools/clueboard_sync_check.py hunts/<目标>` —— 子代理有产物没 `SYNC.md`、回灌块缺字段、或板 mtime 早于 `SYNC.md`（回灌未合板）都会非零退出。
+- **层体检**：`python3 tools/layer_audit.py` —— 七项指标（固定开销/首枪开销/索引覆盖/导航碎片/路由副本/无 check 的必须/目录合规）打表；`--gate` 只对已入闸项失败，自测 `python3 tools/layer_audit_selftest.py`。
 
 ### v2 快速使用
 

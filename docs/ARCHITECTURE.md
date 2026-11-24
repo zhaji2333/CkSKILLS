@@ -66,5 +66,6 @@
 | 死链 | 相对 .md 引用必须存在（多基准解析） |
 | 线索板回灌 | CLUEBOARD mtime 晚于全部 `dig/*/SYNC.md`（`tools/clueboard_sync_check.py` 校验） |
 | 语境红线 | 禁止竞赛/评分/演示导向措辞 |
+| 层体检 | 七项指标由 `python3 tools/layer_audit.py` 量出，口径见 `docs/优化方案-v3.md` §0 |
 
-修改内容后人工核对：体积预算、引用路径真实存在、无竞赛/评分导向措辞。
+修改内容后人工核对：体积预算、引用路径真实存在、无竞赛/评分导向措辞。体积与覆盖类项以 `tools/layer_audit.py` 的实测数为准，不再以手写预算为准。
