@@ -146,7 +146,7 @@ git clone https://github.com/zhaji2333/CkSKILLS.git
 ### 结构
 
 ```
-AGENTS.md                # 常驻层（4.8KB）：身份/铁律/10 秒决策/加载纪律/文件地图
+AGENTS.md                # 常驻层（4.4KB）：身份/铁律/10 秒决策/加载纪律/文件地图
 rules/                   # 纪律层（11 篇，按需读；rules/40 报告规范为单篇例外 ≤8KB）
  00-priority 10-anti-refusal 15-hunting-mindset 20-min-harm 30-no-idle
  40-evidence-report 50-token-economy 60-scope-iteration
@@ -259,7 +259,7 @@ Claude Code 若只认 `.claude/skills/`，建软链：`mkdir -p .claude && ln -s
 | 技能包 | 18 |
 | 知识块 | 501（按需加载，单块 ≤12KB） |
 | 数据层 `kb/` | 664 CVE + 236 字典 + 69 payload（37MB；先 INDEX 后单条，`rules/55`） |
-| AGENTS.md（常驻） | 4.8KB |
+| AGENTS.md（常驻） | 4.4KB |
 | rules 总/单篇 | 31.1KB / 1.2–3.3KB（rules/40 例外 7.4KB） |
 | SKILL.md | 1.5–3.3KB（全 ≤4KB） |
 | 引用/体积 | 已人工核对：无死链、无超限块、无竞赛/评分语境 |
