@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # ---------------------------------------------------------------- 入闸清单
 # 达标一个加一个。顺序与 docs/优化方案-v3.md §0 一致。
-GATED: set[str] = {"M3", "M4", "M5"}
+GATED: set[str] = {"M3", "M4", "M5", "M6"}
 
 # ---------------------------------------------------------------- 指标定义
 M1_TARGET, M1_FAIL = 11000, 12000      # 会话固定开销
@@ -35,6 +35,12 @@ M6_TARGET = 0                          # 无 check: 的「必须」
 M7_TARGET = 1.0                        # 目录结构合规率
 
 CN_IMPERATIVE = re.compile("必须|禁止|不许|不得|一律")
+# 这些文件整篇是判断层，逐条配 check 不现实；豁免理由必须写清，M6 打印出来
+ALLOW_FILES = {
+    "10-anti-refusal.md": "反误拒是策略层，机器只能判输出是否误拒，不能逐条机检",
+    "20-min-harm.md": "破坏性动作的现场判断，需人审授权语境",
+    "40-evidence-report.md": "证据与定级是判断闸，脚本判不了（方案 §3 明确不动）",
+}
 FRAGMENT = re.compile(r"-(?:p|q|r)\d+(?:-(?:p|q|r)\d+)*(?:-[a-z])?\.md$")
 ROUTE_ROW = re.compile(
     r"^\|[^|\n]*\|[^|\n]*`(?:web-[a-z-]+|binary-re|mobile-app|cloud-infra|ai-agent"
@@ -162,11 +168,19 @@ def m5() -> dict:
 # ---------------------------------------------------------------- M6 不可验的必须
 def m6() -> dict:
     rows, total = [], 0
+    skipped = []
     for rel in sorted((ROOT / "rules").glob("*.md")):
+        if rel.name in ALLOW_FILES:
+            skipped.append({"file": rel.name, "reason": ALLOW_FILES[rel.name]})
+            continue
+        lines = rel.read_text(encoding="utf-8", errors="replace").splitlines()
         count, misses = 0, []
-        for ln, line in enumerate(rel.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        for ln, line in enumerate(lines, 1):
             if line.lstrip().startswith("#"):
                 continue
+            nxt = lines[ln].strip() if ln < len(lines) else ""
+            if line.lstrip().startswith("|") and re.fullmatch(r"\|[\s:|-]+\|", nxt):
+                continue  # 表格表头
             hits = len(CN_IMPERATIVE.findall(line))
             if not hits or "check:" in line or "allow-unverifiable" in line:
                 continue
@@ -175,7 +189,7 @@ def m6() -> dict:
         if count:
             rows.append({"file": rel.name, "count": count, "lines": misses[:5]})
         total += count
-    return {"count": total, "rows": rows}
+    return {"count": total, "rows": rows, "exempt_files": skipped}
 
 
 # ---------------------------------------------------------------- M7 结构合规
@@ -185,7 +199,9 @@ def m7() -> dict:
     rows = []
     for d in dirs:
         missing = [x for x in HUNT_ITEMS if not (d / x).exists()]
-        rows.append({"hunt": d.name, "missing": missing, "ok": not missing})
+        stray = [str(p.relative_to(d)) for p in (d / "资产").rglob("*.js")] if (d / "资产").is_dir() else []
+        rows.append({"hunt": d.name, "missing": missing, "stray_js": stray[:3],
+                     "ok": not missing and not stray})
     ok = sum(1 for r in rows if r["ok"])
     return {"total": len(rows), "ok": ok,
             "rate": round(ok / len(rows), 2) if rows else None, "rows": rows}
@@ -267,7 +283,7 @@ def main(argv=None) -> int:
         {"id": "M7", "name": "目录结构合规", "value": s["rate"], "unit": "率",
          "target": "100%", "fail": 0.99, "ok": s["rate"] is None or s["rate"] >= M7_TARGET,
          "inconclusive": s["total"] == 0,
-         "note": "无任务时不可判定" if s["total"] == 0 else f"{s['ok']}/{s['total']} 任务齐全"},
+         "note": "无任务时不可判定" if s["total"] == 0 else f"{s['ok']}/{s['total']} 任务合规（含 资产/ 无 .js）"},
     ]
 
     for m in metrics:
