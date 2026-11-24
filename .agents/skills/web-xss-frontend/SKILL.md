@@ -31,19 +31,9 @@ description: XSS（反射/存储/DOM/跳转型）/CSRF/Clickjacking/Markdown 渲
 - CSRF：无 token/GET 写/SameSite 宽松
 - CORS：真实 SRC 默认不单独立项（见 rules/20）
 
-## 知识库索引（按需开小块，禁通读）
+## 知识库索引
 
-| 文件 | 用途 | 大小 |
-|---|---|---|
-| `knowledge/xss-frontend-security-03-三、跳转型-XSS-专项-🔴-优先测试.md` | 跳转型 XSS（优先） | 5.3KB |
-| `knowledge/xss-frontend-security-04-四、AI-Markdown-渲染型存储-XSS-专项.md` | AI/Markdown 渲染 XSS | 3.9KB |
-| `knowledge/xss-frontend-security-05-五、XSS-绕过技术.md` | XSS 绕过 | 0.7KB |
-| `knowledge/xss-test.md` | 真实 SRC XSS/客户端链（存储 XSS→RCE） | 10.8KB |
-| `knowledge/csrf-test.md` | CSRF 专题 | 0.4KB |
-| `knowledge/open-redirect-test.md` | 开放重定向 | 11.6KB |
-| `knowledge/xss-frontend-security-02-二、内容-社交类场景表-存储型重点.md` | 存储型场景表 | 1.0KB |
-
-其余 11 个知识块（按标题搜，禁止通读）：`ls knowledge/`；原始清单见 `../../../docs/MIGRATION.md`。
+> 全量索引 `knowledge/INDEX.md`（脚本生成，16 块，含主题与体积）。按主题定位，禁通读。
 
 ## 相关
 

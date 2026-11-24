@@ -31,17 +31,9 @@ description: Android/APK/小程序/移动端逆向与组件安全专项。当目
 - 小程序：反编译 wxapkg → 提 appid/secret → 云函数未授权
 - so 层：JNI 攻击面/IDA 无头分析
 
-## 知识库索引（按需开小块，禁通读）
+## 知识库索引
 
-| 文件 | 用途 | 大小 |
-|---|---|---|
-| `knowledge/android-security-audit-05-🔴-一、密钥追踪-→-未授权接口专项-最高优先级.md` | 密钥追踪→未授权接口 | 7.9KB |
-| `knowledge/android-security-audit-06-二、静态分析.md` | 静态分析/组件面 | 0.3KB |
-| `knowledge/android-security-audit-07-三、Native-内存安全深挖-IDA-9-5-无头-+-MCP.md` | Native 深挖 | 8.0KB |
-| `knowledge/apk-reversing-01-标准产物-交付标准.md` | 脱壳与产物 | 0.9KB |
-| `knowledge/miniprogram-security-01-快速开始-5-分钟出第一个接口-凭证.md` | 小程序快筛 | 0.5KB |
-
-其余 40 个知识块（按标题搜，禁止通读）：`ls knowledge/`；原始清单见 `../../../docs/MIGRATION.md`。
+> 全量索引 `knowledge/INDEX.md`（脚本生成，52 块，含主题与体积）。按主题定位，禁通读。
 
 ## 相关
 

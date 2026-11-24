@@ -30,17 +30,9 @@ description: WAF/过滤/检测绕过与失败升级专项。当 payload 被 403/
 - 制品规避：polyglot（PNG+GIF+ZIP+PHP）、合法指令序列绕 YARA
 - 隐蔽通道：DNS/ICMP/HTTP 头外带
 
-## 知识库索引（按需开小块，禁通读）
+## 知识库索引
 
-| 文件 | 用途 | 大小 |
-|---|---|---|
-| `knowledge/waf-bypass.md` | 真实 SRC WAF 绕过战法大全 | 0.4KB |
-| `knowledge/waf-bypass-techniques-02-二、失败升级路径-Level-1-7.md` | Level 1–7 升级路径 | 0.8KB |
-| `knowledge/waf-bypass-techniques-03-三、通用绕过技术库.md` | 通用绕过技术库 | 0.9KB |
-| `knowledge/waf-bypass-techniques-04-四、分类绕过速查.md` | 分类绕过速查（SQL/XSS/命令） | 1.0KB |
-| `knowledge/waf-bypass-techniques-05-五、403-绕过专项.md` | 403 绕过 | 0.4KB |
-
-其余 5 个知识块（按标题搜，禁止通读）：`ls knowledge/`；原始清单见 `../../../docs/MIGRATION.md`。
+> 全量索引 `knowledge/INDEX.md`（脚本生成，8 块，含主题与体积）。按主题定位，禁通读。
 
 ## 相关
 

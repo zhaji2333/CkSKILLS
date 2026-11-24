@@ -31,18 +31,9 @@ description: SSRF/内网探测/云元数据/服务端无头浏览器渲染专项
 - 渲染：注入 `<script>fetch(...)</script>`/`<img>` 确认真浏览器
 - 渲染升级：`file://` 读文件、Chromium N-day、容器内横向（转 ai-agent）
 
-## 知识库索引（按需开小块，禁通读）
+## 知识库索引
 
-| 文件 | 用途 | 大小 |
-|---|---|---|
-| `knowledge/SSRF内网实战.md` | v2 实战：入口词表/绕过/内网/渲染 | 2.7KB |
-| `knowledge/ssrf-internal-network-02-二、云元数据-打内网核心.md` | 云元数据 | 0.5KB |
-| `knowledge/ssrf-internal-network-03-三、服务端无头浏览器渲染专项-截图-快照-HTML→PDF-链接预览.md` | 无头浏览器渲染 | 5.1KB |
-| `knowledge/ssrf-test.md` | 真实 SRC SSRF 战法（GOPROXY/代理/元数据路径差） | 7.1KB |
-| `knowledge/ssrf-internal-network-05-五、绕过技术.md` | 绕过技术 | 0.4KB |
-| `knowledge/dns-rebinding-test.md` | DNS 重绑定 | 0.3KB |
-
-其余 3 个知识块（按标题搜，禁止通读）：`ls knowledge/`；原始清单见 `../../../docs/MIGRATION.md`。
+> 全量索引 `knowledge/INDEX.md`（脚本生成，10 块，含主题与体积）。按主题定位，禁通读。
 
 ## 相关
 

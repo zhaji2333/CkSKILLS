@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # ---------------------------------------------------------------- 入闸清单
 # 达标一个加一个。顺序与 docs/优化方案-v3.md §0 一致。
-GATED: set[str] = {"M4", "M5"}
+GATED: set[str] = {"M3", "M4", "M5"}
 
 # ---------------------------------------------------------------- 指标定义
 M1_TARGET, M1_FAIL = 11000, 12000      # 会话固定开销
@@ -105,17 +105,19 @@ def m3() -> dict:
         kn = sk.parent / "knowledge"
         if not kn.is_dir():
             continue
-        blocks = sorted(p.name for p in kn.glob("*.md"))
+        blocks = sorted(p.name for p in kn.glob("*.md") if p.name != "INDEX.md")
         body = sk.read_text(encoding="utf-8", errors="replace")
-        hit = [b for b in blocks if b in body]
-        subdir_files += sum(1 for _ in kn.rglob("*.md")) - len(blocks)
+        idx = kn / "INDEX.md"
+        idx_body = idx.read_text(encoding="utf-8", errors="replace") if idx.exists() else ""
+        hit = [b for b in blocks if b in body or (idx_body and b in idx_body)]
+        subdir_files += sum(1 for _ in kn.rglob("*.md")) - len(blocks) - (1 if idx.exists() else 0)
         total += len(blocks)
         indexed += len(hit)
         rows.append({
             "skill": sk.parent.name,
             "blocks": len(blocks),
             "indexed": len(hit),
-            "missing": [b for b in blocks if b not in body][:5],
+            "missing": [b for b in blocks if b not in hit][:5],
         })
     pct = round(100.0 * indexed / total, 1) if total else 0.0
     return {"pct": pct, "total": total, "indexed": indexed,
@@ -252,7 +254,7 @@ def main(argv=None) -> int:
          "note": "参考路径 web-injection + 战法索引-03"},
         {"id": "M3", "name": "顶层索引覆盖", "value": c["pct"], "unit": "%",
          "target": M3_TARGET, "fail": 95.0, "ok": c["pct"] >= M3_TARGET,
-         "note": f"{c['indexed']}/{c['total']} 块；另有 {c['subdir_files']} 个子目录文件未计入"},
+         "note": f"{c['indexed']}/{c['total']} 块可发现（SKILL.md 或 knowledge/INDEX.md）；子目录另 {c['subdir_files']} 块"},
         {"id": "M4", "name": "导航碎片", "value": f["files"], "unit": "文件",
          "target": M4_TARGET, "fail": M4_FAIL, "ok": f["files"] <= M4_TARGET,
          "note": f"{f['families']} 族，{f['nested']} 个两层嵌套，{f['under_1k']} 个 <1KB"},

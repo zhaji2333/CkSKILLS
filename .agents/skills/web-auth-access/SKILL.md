@@ -33,20 +33,9 @@ description: 认证/会话/JWT/验证码/越权(IDOR)/前端权限绕过专项�
 - 密码重置：改身份 id/验码可爆破/回显
 - 前端权限不等于后端权限：直打管理 API
 
-## 知识库索引（按需开小块，禁通读）
+## 知识库索引
 
-| 文件 | 用途 | 大小 |
-|---|---|---|
-| `knowledge/authbypass-test.md` | 真实 SRC 认证绕过全套（未登录取会话/发签口） | 0.2KB |
-| `knowledge/idor-test.md` | IDOR/越权实战（密文 id、租户、哨兵、头身份） | 0.3KB |
-| `knowledge/oauth-jwt-test.md` | OAuth/JWT/SAML 专题 | 0.4KB |
-| `knowledge/auth-access-control-01-一、身份认证与会话安全.md` | 会话与认证基础 | 0.6KB |
-| `knowledge/auth-access-control-03-三、验证码安全专项.md` | 验证码绕过 | 1.8KB |
-| `knowledge/auth-access-control-04-四、JWT-Token-专项.md` | JWT 专项 | 0.4KB |
-| `knowledge/auth-access-control-05-五、访问控制与越权.md` | 越权矩阵 | 0.7KB |
-| `knowledge/401-403-bypass.md` | 401/403 绕过（业务 API 现场打，不磨登录 HTML） | 0.6KB |
-
-其余 23 个知识块（按标题搜，禁止通读）：`ls knowledge/`；原始清单见 `../../../docs/MIGRATION.md`。
+> 全量索引 `knowledge/INDEX.md`（脚本生成，14 块，含主题与体积）。按主题定位，禁通读。
 
 ## 相关
 

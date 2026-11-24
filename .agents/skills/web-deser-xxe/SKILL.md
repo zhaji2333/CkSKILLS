@@ -31,20 +31,9 @@ description: 反序列化/XXE/原型污染/JNDI/XSLT/EL/沙箱脚本注入专项
 - 表达式/模板：SpEL `T(java.lang.Runtime)`、EL `${...}`、XSLT 扩展函数
 - 沙箱脚本（Groovy/JS）：逃逸后命令执行（见 ai-agent）
 
-## 知识库索引（按需开小块，禁通读）
+## 知识库索引
 
-| 文件 | 用途 | 大小 |
-|---|---|---|
-| `knowledge/deserialization-xxe-02-二、反序列化专项.md` | 反序列化总览与链 | 0.8KB |
-| `knowledge/deserialization-xxe-03-三、XXE-专项.md` | XXE 专项 | 0.7KB |
-| `knowledge/deserialization-test.md` | 真实 SRC 反序列化实战大全 | 0.6KB |
-| `knowledge/xxe-test.md` | XXE 进阶（盲打/带外/OOB） | 0.4KB |
-| `knowledge/prototype-pollution-test.md` | 原型链污染 | 0.5KB |
-| `knowledge/jndi-injection-test.md` | JNDI 注入 | 8.2KB |
-| `knowledge/el-injection-test.md` | EL 表达式注入 | 7.2KB |
-| `knowledge/groovy-sandbox-exec-test.md` | Groovy 沙箱逃逸 | 2.2KB |
-
-其余 15 个知识块（按标题搜，禁止通读）：`ls knowledge/`；原始清单见 `../../../docs/MIGRATION.md`。
+> 全量索引 `knowledge/INDEX.md`（脚本生成，12 块，含主题与体积）。按主题定位，禁通读。
 
 ## 相关
 

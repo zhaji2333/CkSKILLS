@@ -34,20 +34,9 @@ description: 内网/域渗透专项。当目标处于域环境（systeminfo 显�
 - 横向：`impacket-psexec|wmiexec|smbexec`、`netexec -H`（见 `internal-05`）
 - 隧道：`chisel` / `frp` / `ssh -D` + proxychains（见 `internal-06`）
 
-## 知识库索引（按需开小块，禁通读）
+## 知识库索引
 
-| 文件 | 用途 | 大小 |
-|---|---|---|
-| `knowledge/internal-01-域侦察与决策树.md` | 域环境确认、枚举、攻击决策树 | 5.2KB |
-| `knowledge/internal-02-Kerberos与票据攻击.md` | Kerberoasting / AS-REP / 票据滥用 | 7.6KB |
-| `knowledge/internal-03-委派-ACL-ADCS.md` | 委派、ACL 滥用、ADCS ESC1–ESC11 | 7.5KB |
-| `knowledge/internal-04-凭据-中继-投毒.md` | 凭据提取、NTLM 中继、协议投毒、喷洒 | 6.2KB |
-| `knowledge/internal-05-横向移动.md` | PTH/PTT、WMI/PSExec/DCOM、跨库横向 | 5.5KB |
-| `knowledge/internal-06-隧道与多层网络.md` | frp/chisel/SSH 多跳、SOCKS、端口转发 | 6.5KB |
-| `knowledge/internal-07-后渗透与提权.md` | Linux/Windows 后渗透、本地提权 | 8.1KB |
-| `knowledge/internal-08-持久化与痕迹.md` | 域/主机持久化、痕迹处理 | 8.7KB |
-| `knowledge/internal-09-内网基础设施打法.md` | Exchange/SCCM/OA/数据库/中间件的默认弱点表 | 11.4KB |
-| `knowledge/internal-10-工具投递与规避.md` | 往目标投工具、免杀与落地路径 | 8.8KB |
+> 全量索引 `knowledge/INDEX.md`（脚本生成，10 块，含主题与体积）。按主题定位，禁通读。
 
 ## 相关
 

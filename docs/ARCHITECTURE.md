@@ -31,7 +31,8 @@
      ├─ 读 rules/70-routing（命中题型）
      ├─ 加载 ck-router（不确定时）或 1 个主包
      │    └─ 读 knowledge/战法索引-0X（表格前 3 行数据）
-     │         └─ 按指针打开 1 个知识小块
+     │         └─ 选块看各技能包的 INDEX.md（脚本生成，主题+摘要+体积）
+     │              └─ 按指针打开 1 个知识小块（查表类只 grep）
      ├─ 挖中：写线索板；同层无新证据 → rules/30 换层（不设固定次数）
      ├─ 多 agent：子代理写 dig/<角色>/SYNC.md → Lead 抽查+合板（rules/66）
      └─ 收工：更新线索板焦点；正式报告 → rules/40
@@ -65,6 +66,7 @@
 | frontmatter | name=目录名；description 30–360 字符 |
 | 死链 | 相对 .md 引用必须存在（多基准解析） |
 | 线索板回灌 | CLUEBOARD mtime 晚于全部 `dig/*/SYNC.md`（`tools/clueboard_sync_check.py` 校验） |
+| knowledge 索引 | 每个技能包 `*/knowledge/INDEX.md` 与磁盘一致（`tools/gen_index.py --check`） |
 | 语境红线 | 禁止竞赛/评分/演示导向措辞 |
 | 层体检 | 七项指标由 `python3 tools/layer_audit.py` 量出，口径见 `docs/优化方案-v3.md` §0 |
 

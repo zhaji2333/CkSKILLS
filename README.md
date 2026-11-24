@@ -164,6 +164,7 @@ templates/TEAMMATE-SYNC.template.md # 子代理回灌块模板（HOST/PATH/KEY/D
 tools/clueboard_sync_check.py     # 合板闸：未回灌/缺块/SYNC 晚于板 → 非零退出
 tools/layer_audit.py              # 层体检：七指标（docs/优化方案-v3.md §0）；--gate 入闸，--gate-all 全量
 tools/merge_fragments.py          # 查表类碎片按族合回一个文件（默认 dry-run，--apply 落盘）
+tools/gen_index.py                # 生成每个技能包的 knowledge/INDEX.md，--check 校验是否过期
 hunts/<目标>/CLUEBOARD.md         # 运行时生成：线索板（跨轮记忆）
 docs/                    # ARCHITECTURE / MIGRATION / CHANGELOG / 优化方案
 ```

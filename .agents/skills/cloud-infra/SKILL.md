@@ -36,26 +36,9 @@ description: 云/容器/中间件/运维面板/供应链专项。当涉及多云
 - Jenkins `/script`、Actions secrets、tfstate/.env/CI secret → 云或仓库凭据
 - 面板文件 API/计划任务/终端 → 读取敏感配置/执行命令
 
-## 知识库索引（按需开小块，禁通读）
+## 知识库索引
 
-| 文件 | 用途 | 大小 |
-|---|---|---|
-| `knowledge/cloud-01-多云资产与攻击面概览.md` | 六云对比/指纹/首枪顺序 | 7.6KB |
-| `knowledge/cloud-02-AWS攻击面与IAM提权.md` | AWS 凭据→IAM→提权→后渗透 | 9.0KB |
-| `knowledge/cloud-03-Azure与GCP.md` | Azure AD/混合穿越、GCP SA/Workspace | 9.0KB |
-| `knowledge/cloud-04-国内云.md` | 阿里/腾讯/华为：OSS/COS/OBS、元数据、AK/SK | 8.9KB |
-| `knowledge/cloud-05-云凭据-IAM-元数据.md` | AK/SK 全链、IAM 审计、IMDSv2 | 8.3KB |
-| `knowledge/cloud-06-K8s攻击面-逃逸与集群.md` | 逃逸判定、CVE、集群端口、RBAC | 8.8KB |
-| `knowledge/cloud-07-K8s攻击面-组件-网络-存储.md` | DNS/策略引擎/存储/sidecar | 7.1KB |
-| `knowledge/cloud-08-容器运行时与镜像.md` | Docker API/Registry/镜像/服务网格 | 8.6KB |
-| `knowledge/cloud-09-对象存储与Serverless.md` | 桶误配四问/版本取证/云函数 | 7.5KB |
-| `knowledge/cloud-10-CICD与供应链与IaC.md` | Jenkins/Actions/tfstate/Argo/Harbor | 8.1KB |
-| `knowledge/对象存储与云元数据实战.md` | 入门实战：S3/SAS/IMDS/云函数/联邦 | 3.1KB |
-| `knowledge/中间件与产品CVE实战.md` | 面板/中间件/产品 CVE | 2.3KB |
-| `knowledge/info-leak-test.md` | 真实 SRC 信息泄露/中间件暴露 | 10.2KB |
-| `knowledge/cloud-infra-supply-chain-03-三、云环境专项-14-4.md` | 云环境（元数据/K8s/Serverless）全景 | 2.4KB |
-
-其余 7 个知识块（按标题搜，禁止通读）：`ls knowledge/`；原始清单见 `../../../docs/MIGRATION.md`。
+> 全量索引 `knowledge/INDEX.md`（脚本生成，21 块，含主题与体积）。按主题定位，禁通读。
 
 ## 相关
 

@@ -34,19 +34,9 @@ description: 二进制/固件/ELF/PE/内存破坏/桌面客户端逆向专项。
 - 真实环境：校验通过后读取本地授权文件/输出设备凭证；未公开表单/命令从二进制字符串抄
 - 桌面客户端：先测绘（安装目录框架/协议注册表/`netstat` 回环端口/asar/内核版本），再打 CDP、本地口功能面或下载落盘链（`knowledge/desktop-client-hunting.md`）
 
-## 知识库索引（按需开小块，禁通读）
+## 知识库索引
 
-| 文件 | 用途 | 大小 |
-|---|---|---|
-| `knowledge/二进制与固件逆向实战.md` | v2 实战：服务型/泄露/破坏/固件 | 4.0KB |
-| `knowledge/desktop-client-hunting.md` | 桌面客户端：攻击面测绘/协议/回环端口与 CDP/下载链/假点 | 9.3KB |
-| `knowledge/windows-reverse-engineering-05-五、缓冲区溢出专项挖掘.md` | 缓冲区溢出 | 1.3KB |
-| `knowledge/windows-reverse-engineering-11-十一、漏洞利用构造.md` | 漏洞利用构造 | 0.9KB |
-| `knowledge/windows-reverse-engineering-03-三、静态分析要点.md` | 静态分析要点 | 1.8KB |
-| `knowledge/windows-reverse-engineering-04-四、动态分析要点.md` | 动态分析 | 1.1KB |
-| `knowledge/windows-reverse-engineering-10-十、反调试-反虚拟机对抗.md` | 反调试对抗 | 1.0KB |
-
-其余 8 个知识块（按标题搜，禁止通读）：`ls knowledge/`；原始清单见 `../../../docs/MIGRATION.md`。
+> 全量索引 `knowledge/INDEX.md`（脚本生成，15 块，含主题与体积）。按主题定位，禁通读。
 
 ## 相关
 

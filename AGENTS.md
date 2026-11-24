@@ -65,7 +65,7 @@
 | 位置 | 内容 |
 |---|---|
 | `rules/` | 12 条纪律细则（常驻引用，按需读；报告规范为单篇例外；并行回灌见 66；kb 数据层见 55） |
-| `tools/` | 校验脚本：`clueboard_sync_check.py`（多 agent 收工必跑，`rules/66`）、`kb_index.py`（kb 索引生成/校验）、`layer_audit.py`（层体检七指标） |
+| `tools/` | 校验脚本：`clueboard_sync_check.py`（多 agent 收工必跑，`rules/66`）、`kb_index.py`（kb 索引生成/校验）、`layer_audit.py`（层体检七指标）、`gen_index.py`（知识块索引生成） |
 | `.agents/skills/` | 18 个技能包（短 SKILL.md + `knowledge/` 小块） |
 | `.agents/skills/ck-router/knowledge/` | 战法索引 01–08 + 进站决策 + 失败升级 + 挖什么矩阵 + 范围与迭代 + 线索表 + 心法详解 |
 | `kb/` | 结构化数据层：CVE（664）/ 字典（305）/ 载荷（88），先查 INDEX 再开单条（`rules/55`） |

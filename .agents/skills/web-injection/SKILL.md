@@ -31,19 +31,9 @@ description: SQL/NoSQL/命令/SSTI/表达式注入与参数 fuzz 专项。当参
 - 参数名未知：候选 key 一次性塞同一 JSON body / 逐 key 二分
 - 固定格式参数：JSON 深合并/类型混淆/数组多值
 
-## 知识库索引（按需开小块，禁通读）
+## 知识库索引
 
-| 文件 | 用途 | 大小 |
-|---|---|---|
-| `knowledge/injection-vulns-01-一、漏洞类型全景.md` | 全景与类型判定 | 0.6KB |
-| `knowledge/injection-vulns-02-二、常见场景清单-搜索-查询类.md` | 搜索/列表场景与 total 差分 | 0.6KB |
-| `knowledge/injection-vulns-03-三、接口-Fuzz-技巧-参数污染与类型混淆.md` | 参数 fuzz 与类型混淆 | 0.6KB |
-| `knowledge/injection-vulns-04-四、SQL-注入绕过技术.md` | SQLi 手法与绕过 | 0.3KB |
-| `knowledge/injection-vulns-05-五、命令注入绕过技术.md` | 命令注入分隔符/编码绕过 | 0.3KB |
-| `knowledge/injection-test.md` | 真实 SRC 注入打法（OR+total、订阅 iframe 等） | 4.2KB |
-| `knowledge/type-juggling-test.md` | 类型混淆/弱比较 | 10.8KB |
-
-其余 1 个知识块（按标题搜，禁止通读）：`ls knowledge/`；原始清单见 `../../../docs/MIGRATION.md`。
+> 全量索引 `knowledge/INDEX.md`（脚本生成，8 块，含主题与体积）。按主题定位，禁通读。
 
 ## 相关
 

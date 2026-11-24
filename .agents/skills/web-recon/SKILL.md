@@ -30,19 +30,9 @@ description: 资产/JS/接口发现与未授权路径、密钥还原专项。当
 - 公开面找 key：GitHub/文档/招聘/公开 S3
 - JS 里注释/atob/base64 藏口令与隐藏路由
 
-## 知识库索引（按需开小块，禁通读）
+## 知识库索引
 
-| 文件 | 用途 | 大小 |
-|---|---|---|
-| `knowledge/recon-js-analysis-03-三、JS-分析方法论-必须吃透再动手.md` | JS 分析方法论 | 4.2KB |
-| `knowledge/js-reverse-guide.md` | JS 逆向实战指南 | 5.3KB |
-| `knowledge/recon-methodology.md` | 资产测绘/历史/周边 | 13.4KB |
-| `knowledge/unauth-path-key-hunt-06-P3-路径发现五源-并行.md` | 零身份路径五源 | 1.1KB |
-| `knowledge/subdomain-takeover-test.md` | 子域接管 | 9.6KB |
-| `knowledge/insecure-scm-test.md` | 源码/备份泄露 | 5.2KB |
-| `knowledge/recon-js-analysis-04-四、高价值入口点定位.md` | 高价值入口点 | 0.4KB |
-
-其余 17 个知识块（按标题搜，禁止通读）：`ls knowledge/`；原始清单见 `../../../docs/MIGRATION.md`。
+> 全量索引 `knowledge/INDEX.md`（脚本生成，24 块，含主题与体积）。按主题定位，禁通读。
 
 ## 相关
 

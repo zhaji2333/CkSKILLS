@@ -32,17 +32,9 @@ description: 文件上传/下载/导入导出/预览/路径穿越/任意读写/�
 - 备份/日志/SQLite 在 web 目录 → /backup/、/db/*.db、*.bak
 - LFI + 日志包含（UA 投毒）→ RCE
 
-## 知识库索引（按需开小块，禁通读）
+## 知识库索引
 
-| 文件 | 用途 | 大小 |
-|---|---|---|
-| `knowledge/file-handling-03-三、文件上传绕过技术.md` | 上传绕过技术 | 0.6KB |
-| `knowledge/file-handling-04-四、路径穿越与任意文件读写.md` | 穿越与任意读写 | 0.6KB |
-| `knowledge/file-handling-05-五、文件处理引擎攻击.md` | ImageMagick/FFmpeg/Office/压缩包 | 0.6KB |
-| `knowledge/path-traversal-lfi-test.md` | LFI/穿越实战大全 | 0.5KB |
-| `knowledge/file-upload-test.md` | 真实 SRC 上传/分享/下载战术 | 13.3KB |
-
-其余 9 个知识块（按标题搜，禁止通读）：`ls knowledge/`；原始清单见 `../../../docs/MIGRATION.md`。
+> 全量索引 `knowledge/INDEX.md`（脚本生成，11 块，含主题与体积）。按主题定位，禁通读。
 
 ## 相关
 

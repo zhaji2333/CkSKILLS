@@ -32,18 +32,9 @@ description: 业务逻辑与并发竞态专项。当出现支付/下单/退款/�
 - 邀请拉新：自邀/批量注册/改邀请人
 - 导出/批量接口：改分页大小/换他人 id
 
-## 知识库索引（按需开小块，禁通读）
+## 知识库索引
 
-| 文件 | 用途 | 大小 |
-|---|---|---|
-| `knowledge/business-logic-race-01-一、业务逻辑建模-先理解再测试.md` | 业务建模 | 1.0KB |
-| `knowledge/business-logic-race-03-三、业务逻辑漏洞攻击套路.md` | 攻击套路 | 0.6KB |
-| `knowledge/business-logic-race-04-四、并发与竞态专项.md` | 并发竞态 | 0.8KB |
-| `knowledge/logic-test.md` | 真实 SRC 逻辑战法 | 6.5KB |
-| `knowledge/race-condition-test.md` | 竞态实战大全 | 0.7KB |
-| `knowledge/business-logic-race-02-二、支付-资金类场景表-全景.md` | 资金场景表 | 0.9KB |
-
-其余 6 个知识块（按标题搜，禁止通读）：`ls knowledge/`；原始清单见 `../../../docs/MIGRATION.md`。
+> 全量索引 `knowledge/INDEX.md`（脚本生成，7 块，含主题与体积）。按主题定位，禁通读。
 
 ## 相关
 
