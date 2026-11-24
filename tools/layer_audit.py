@@ -190,7 +190,11 @@ def m7() -> dict:
 # ---------------------------------------------------------------- 死链（仅信息）
 def dead_links() -> dict:
     bad = []
+    # 历史记录与方案文档里提到的已删文件不算断链
+    skip = {"docs/CHANGELOG.md", "docs/优化方案-v3.md"}
     for rel in md_files(".", "docs", "rules", ".agents", "templates"):
+        if rel in skip:
+            continue
         base = (ROOT / rel).parent
         for ref in set(DEAD_LINK.findall(text(rel))):
             if not ref or ref.startswith(("http", "mailto", "@")):

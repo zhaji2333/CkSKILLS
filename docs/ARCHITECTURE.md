@@ -30,7 +30,7 @@
  └─ AGENTS.md（已在上下文）
      ├─ 读 rules/70-routing（命中题型）
      ├─ 加载 ck-router（不确定时）或 1 个主包
-     │    └─ 读 knowledge/战法索引-0X（前 5 行）
+     │    └─ 读 knowledge/战法索引-0X（表格前 3 行数据）
      │         └─ 按指针打开 1 个知识小块
      ├─ 挖中：写线索板；同层无新证据 → rules/30 换层（不设固定次数）
      ├─ 多 agent：子代理写 dig/<角色>/SYNC.md → Lead 抽查+合板（rules/66）
@@ -43,7 +43,7 @@
 
 - **触发路由**：`rules/70-routing.md` 的"触发信号 → 主包/辅包"表，18 包全覆盖。
 - **开局首读**：`rules/70` 第二节把题型映射到「先读哪张战法索引」。
-- **不确定**：`ck-router` 的 30 秒分诊 + `.agents/skills/ck-router/knowledge/进站决策.md`。
+- **不确定**：先看 `rules/70-routing.md` 的触发表，再走 `.agents/skills/ck-router/knowledge/进站决策.md` 的物料→第一步。
 - **跨域题**：主域包 + 辅域包（≤2），切换前先把结论写入线索板。
 - **多 agent**：主控（Lead）独占线索板写入；子代理按 `rules/66` 开工读板、收工交回灌块，禁止直接改板。
 

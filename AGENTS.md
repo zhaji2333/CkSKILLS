@@ -34,6 +34,8 @@
 
 ## 3. 开工 10 秒决策
 
+> 先写「本目标自己给出的 3 条异常」，再看决策树。树用来查覆盖率，不当全集。
+
 ```
 新目标/新题
  ├─ 有源码/反编译产物 ──────────────→ skill(source-audit)
@@ -43,7 +45,7 @@
  ├─ AI/LLM/Agent/沙箱/代码执行 ─────→ skill(ai-agent)
  ├─ 内网/域/Kerberos/横向/隧道 ─────→ skill(internal-network)
  ├─ 要查 CVE/字典/payload ──────────→ skill(kb-security-data) → kb/INDEX
- └─ Web/API ────────────────────────→ skill(ck-router) → 按战法索引分流到 web-* 包
+ └─ Web/API 与其余 ────────────────→ 按 rules/70 选 1 个主包（可加辅包，写跨域假设）
 ```
 
 ## 4. 加载纪律（常驻层只管这一条）
@@ -63,7 +65,7 @@
 | 位置 | 内容 |
 |---|---|
 | `rules/` | 12 条纪律细则（常驻引用，按需读；报告规范为单篇例外；并行回灌见 66；kb 数据层见 55） |
-| `tools/` | 校验脚本：`clueboard_sync_check.py`（多 agent 收工必跑，`rules/66`）、`kb_index.py`（kb 索引生成/校验） |
+| `tools/` | 校验脚本：`clueboard_sync_check.py`（多 agent 收工必跑，`rules/66`）、`kb_index.py`（kb 索引生成/校验）、`layer_audit.py`（层体检七指标） |
 | `.agents/skills/` | 18 个技能包（短 SKILL.md + `knowledge/` 小块） |
 | `.agents/skills/ck-router/knowledge/` | 战法索引 01–08 + 进站决策 + 失败升级 + 挖什么矩阵 + 范围与迭代 + 线索表 + 心法详解 |
 | `kb/` | 结构化数据层：CVE（664）/ 字典（305）/ 载荷（88），先查 INDEX 再开单条（`rules/55`） |

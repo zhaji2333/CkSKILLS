@@ -105,7 +105,7 @@ def case_m4() -> None:
 def case_m5() -> None:
     base = audit()
     c0 = detail(base, "routing")["count"]
-    src = ROOT / "docs/TRIGGER-MATRIX.md"
+    src = ROOT / "rules/70-routing.md"
     with_created("docs/zz-selftest-routing.md", src.read_text(encoding="utf-8"),
                  lambda: check("M5 多一份路由表副本 +1",
                                detail(audit(), "routing")["count"] == c0 + 1,
