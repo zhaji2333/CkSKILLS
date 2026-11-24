@@ -1,6 +1,5 @@
 # recon-and-methodology（续）
 
-> 接 [`recon-methodology.md`](recon-methodology.md) 的后半段（原块 >12KB 拆分）。
 
 ## 8. BUG BOUNTY PROGRAM TRIAGE (WHERE TO SPEND TIME)
 

@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # ---------------------------------------------------------------- 入闸清单
 # 达标一个加一个。顺序与 docs/优化方案-v3.md §0 一致。
-GATED: set[str] = set()
+GATED: set[str] = {"M4", "M5"}
 
 # ---------------------------------------------------------------- 指标定义
 M1_TARGET, M1_FAIL = 11000, 12000      # 会话固定开销
@@ -35,7 +35,7 @@ M6_TARGET = 0                          # 无 check: 的「必须」
 M7_TARGET = 1.0                        # 目录结构合规率
 
 CN_IMPERATIVE = re.compile("必须|禁止|不许|不得|一律")
-FRAGMENT = re.compile(r"-(p\d+|q\d+)(-r\d+)?\.md$")
+FRAGMENT = re.compile(r"-(?:p|q|r)\d+(?:-(?:p|q|r)\d+)*(?:-[a-z])?\.md$")
 ROUTE_ROW = re.compile(
     r"^\|[^|\n]*\|[^|\n]*`(?:web-[a-z-]+|binary-re|mobile-app|cloud-infra|ai-agent"
     r"|internal-network|source-audit|kb-security-data)`",
@@ -163,6 +163,8 @@ def m6() -> dict:
     for rel in sorted((ROOT / "rules").glob("*.md")):
         count, misses = 0, []
         for ln, line in enumerate(rel.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            if line.lstrip().startswith("#"):
+                continue
             hits = len(CN_IMPERATIVE.findall(line))
             if not hits or "check:" in line or "allow-unverifiable" in line:
                 continue

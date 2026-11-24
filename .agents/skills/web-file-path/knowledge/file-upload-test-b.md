@@ -1,6 +1,5 @@
 # 文件上传漏洞测试手册（续）
 
-> 接 [`file-upload-test.md`](file-upload-test.md) 的后半段（原块 >12KB 拆分）。
 
 ### 桶策略对匿名全开（战法索引有指针）
 
