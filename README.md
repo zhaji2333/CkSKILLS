@@ -1,6 +1,6 @@
 # CK-Skills
 
-> 基于 Claude Code / Codex / DeepSeek Harness 的 SRC 漏洞挖掘 Agent 技能体系 —— 将顶尖安全研究员的方法论沉淀为可调度、可复用的 Skill 知识资产。
+> 基于 Claude Code / Codex / DeepSeek Harness / OMP（强烈推荐）的 SRC 漏洞挖掘 Agent 技能体系 —— 将顶尖安全研究员的方法论沉淀为可调度、可复用的 Skill 知识资产。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Skills](https://img.shields.io/badge/Skills-18-green.svg)](.agents/skills)
@@ -9,7 +9,7 @@
 
 **语言：** **中文** · [English（v1）](https://github.com/zhaji2333/CkSKILLS/blob/v1/README_EN.md)
 
-> 📦 **版本说明**：当前 `main` 分支为 **v2.2**（薄常驻层 + 18 技能包，适用于 **DeepSeek Harness**）；v2.2 的主题是**做减法**——拆掉开场决策树与重复路由，把能脚本查的约束交给脚本，避免用固定流程限制模型的判断力。旧版 [**v1 分支**](https://github.com/zhaji2333/CkSKILLS/tree/v1) 保留完整技能体系（20+ 技能包）与 Claude Code / Codex 传统工作流。
+> 📦 **版本说明**：当前 `main` 分支为 **v2.2**，主题是**做减法**——拆掉开场决策树与重复路由，把能脚本查的约束交给脚本，避免用固定流程限制模型的判断力。
 >
 > 本 README 以 v1 的完整介绍为底稿；v2 的分层结构、18 个技能包与多 Agent 机制见文末《CkSKILLS v2》章节，v2.2 的减法改动见《最近更新》。
 
