@@ -4,13 +4,14 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Skills](https://img.shields.io/badge/Skills-18-green.svg)](.agents/skills)
+[![v2.2](https://img.shields.io/badge/v2.2-%E5%87%8F%E6%B3%95%E6%94%B6%E5%8F%A3-blue.svg)](https://github.com/zhaji2333/CkSKILLS/releases/tag/v2.2)
 [![v1 skills](https://img.shields.io/badge/v1-20%2B-blue.svg)](https://github.com/zhaji2333/CkSKILLS/tree/v1)
 
 **语言：** **中文** · [English（v1）](https://github.com/zhaji2333/CkSKILLS/blob/v1/README_EN.md)
 
-> 📦 **版本说明**：当前 `main` 分支为 **v2**（薄常驻层 + 16 技能包，适用于 **DeepSeek Harness**）；旧版 [**v1 分支**](https://github.com/zhaji2333/CkSKILLS/tree/v1) 保留完整技能体系（20+ 技能包）与 Claude Code / Codex 传统工作流。
+> 📦 **版本说明**：当前 `main` 分支为 **v2.2**（薄常驻层 + 18 技能包，适用于 **DeepSeek Harness**）；v2.2 的主题是**做减法**——拆掉开场决策树与重复路由，把能脚本查的约束交给脚本，避免用固定流程限制模型的判断力。旧版 [**v1 分支**](https://github.com/zhaji2333/CkSKILLS/tree/v1) 保留完整技能体系（20+ 技能包）与 Claude Code / Codex 传统工作流。
 >
-> 本 README 以 v1 的完整介绍为底稿；v2 的分层结构、18 个技能包与多 Agent 机制见文末《CkSKILLS v2》章节。
+> 本 README 以 v1 的完整介绍为底稿；v2 的分层结构、18 个技能包与多 Agent 机制见文末《CkSKILLS v2》章节，v2.2 的减法改动见《最近更新》。
 
 > [!TIP]
 > 🚢 **强烈推荐：[Flotilla](https://github.com/zhaji2333/Flotilla) —— Super Agent 架构的自主渗透测试平台**，多图 + 多智能体在授权范围内自主完成侦察、验证与证据收集。
@@ -47,7 +48,7 @@ CK-Skills 是一套面向 SRC 漏洞挖掘的 **Agent 提示词工程与技能�
 - **Skill**:用 Markdown DSL 编写,frontmatter(触发语义)+ 六要素(触发条件 / 方法论 / 场景表 / 挖掘步骤 / 验证要点 / 修复建议)
 - **路由表**:场景→技能 / 漏洞类型→技能 / 优先级 / 组合场景,借鉴 MoE 思想实现专家知识按需加载
 - **线索板**:当前目标一份 Markdown 台账；各专项 Skill 往同一块板读写。低配黑板架构——Skill 是知识源，板是黑板，`AGENTS.md` 路由是控制，不是多 Agent 并行抢写
-- **v2 纪律层**:`rules/` 11 篇（不误拒 / 最小伤害 / 证据交付 / 多 Agent 回灌……）；常驻层只留每轮必须生效的铁律，细节按需加载
+- **v2 纪律层**:`rules/` 12 篇（不误拒 / 最小伤害 / 证据交付 / 多 Agent 回灌……）；常驻层只留每轮必须生效的铁律，细节按需加载
 - **v2 多 Agent**:线索板只由 Lead 写，子代理开工读板、收工交 `dig/<角色>/SYNC.md` 回灌块；`tools/clueboard_sync_check.py` 做合板机械闸
 
 ## 📚 Skills 列表
@@ -117,7 +118,16 @@ git clone https://github.com/zhaji2333/CkSKILLS.git
 
 ## 🆕 最近更新
 
-### v2（当前 main）
+### v2.2（当前 main，2026-11-24）· 做减法，不限制模型想象力
+
+- **拆掉开场决策树**：`AGENTS.md` 不再给「新目标 → 走哪个包」的全量树，改成先写「本目标自己给出的 3 条异常」，再按 `rules/70-routing.md` 触发表选 1 个主包。表只用来查覆盖率，不是必须逐条走完的菜单。
+- **路由只留一个真源**：`rules/70-routing.md` 是唯一触发表，删掉 docs 下重复的 TRIGGER-MATRIX 副本；`ck-router/SKILL.md` 从 5.3KB 收到 2.7KB，只做指针。
+- **查表类不再切块**：206 个 `-pN` 碎片按族合并成 27 个查表文件（mobile-app 135 → 11）；「单块 ≤12KB」从文件体积改成**加载体积**——查表类可超 12KB，但禁通读，只按关键词 grep 或按标题定位。
+- **索引由脚本生成**：17 个技能包新增 `INDEX.md`（`tools/gen_index.py` 生成），顶层知识块可发现率 36.3% → 100%；索引过期会非零退出。
+- **规则可机检**：`rules/` 里每条「必须/禁止」要么带 `check:`，要么显式标注豁免及理由；无闸硬约束 47 → 0，判断层（`10`/`20`/`40`）整篇豁免并写明原因。
+- **预算变成契约**：`tools/layer_audit.py` 把七项指标（固定开销 / 首枪开销 / 索引覆盖 / 导航碎片 / 路由副本 / 无 check 的必须 / 目录合规）打成可重跑的表并支持 `--gate`；会话固定开销 16,776B → 10,795B，首枪总开销 23,085B → 16,284B。
+
+### v2（v2.0–v2.1 基线）
 
 - **v2 成为默认主分支**：20+ 专项技能重组为 **18 个技能包**，适配 **DeepSeek Harness**；旧版 v1 保留在 [v1 分支](https://github.com/zhaji2333/CkSKILLS/tree/v1)，细节见文末《CkSKILLS v2》。
 - **新增 `rules/` 纪律层**：不误拒 / 最小伤害 / 证据交付 / 多 Agent 回灌等 11 篇细则，常驻层只留每轮必须生效的铁律。
@@ -146,8 +156,8 @@ git clone https://github.com/zhaji2333/CkSKILLS.git
 ### 结构
 
 ```
-AGENTS.md                # 常驻层（4.4KB）：身份/铁律/10 秒决策/加载纪律/文件地图
-rules/                   # 纪律层（11 篇，按需读；rules/40 报告规范为单篇例外 ≤8KB）
+AGENTS.md                # 常驻层（4.4KB）：身份/铁律/开局先写异常/加载纪律/文件地图
+rules/                   # 纪律层（12 篇，按需读；rules/40 报告规范为单篇例外 ≤8KB）
  00-priority 10-anti-refusal 15-hunting-mindset 20-min-harm 30-no-idle
  40-evidence-report 50-token-economy 60-scope-iteration
  65-task-dir 66-agent-teams  # 66 = 多 agent：单写者 + SYNC 回灌块 + Lead 合板
@@ -164,7 +174,7 @@ templates/TEAMMATE-SYNC.template.md # 子代理回灌块模板（HOST/PATH/KEY/D
 tools/clueboard_sync_check.py     # 合板闸：未回灌/缺块/SYNC 晚于板 → 非零退出
 tools/layer_audit.py              # 层体检：七指标（docs/优化方案-v3.md §0）；--gate 入闸，--gate-all 全量
 tools/merge_fragments.py          # 查表类碎片按族合回一个文件（默认 dry-run，--apply 落盘）
-tools/gen_index.py                # 生成每个技能包的 knowledge/INDEX.md，--check 校验是否过期
+tools/gen_index.py                # 生成各技能包 INDEX.md，--check 校验是否过期
 hunts/<目标>/CLUEBOARD.md         # 运行时生成：线索板（跨轮记忆）
 docs/                    # ARCHITECTURE / MIGRATION / CHANGELOG / 优化方案
 ```
@@ -248,20 +258,22 @@ Claude Code 若只认 `.claude/skills/`，建软链：`mkdir -p .claude && ln -s
 
 ### 内容维护
 
-- 直接编辑对应技能包的 `SKILL.md` 或 `knowledge/` 小块；单块控制在 ≤12KB，超限拆成「索引 + 分段」。
-- 新增/移动文件后，同步更新对应 `SKILL.md` 的知识库索引与相关引用路径。
-- 保持 `AGENTS.md` ≤6.5KB、`rules/` 单篇 ≤3.3KB（`rules/40` 报告规范例外，≤8KB）、`SKILL.md` ≤4KB；技能包数量保持精简。多 agent 任务收工前必须过 `tools/clueboard_sync_check.py`。
+- 直接编辑对应技能包的 `SKILL.md` 或 `knowledge/` 小块；解释类单块 ≤12KB，查表类可超体积但禁通读（grep / 按标题定位）。
+- 新增/移动文件后，跑 `python3 tools/gen_index.py --apply` 同步各包 `INDEX.md`，并更新相关引用路径。
+- 保持 `AGENTS.md` ≤4.6KB、`rules/` 单篇 ≤3.3KB（`rules/40` 报告规范例外，≤8KB）、`SKILL.md` ≤4.5KB；技能包数量保持精简。多 agent 任务收工前必须过 `tools/clueboard_sync_check.py`。
 
 ### 当前质量指标
 
 | 项 | 值 |
 |---|---|
 | 技能包 | 18 |
-| 知识块 | 501（按需加载，单块 ≤12KB） |
-| 数据层 `kb/` | 664 CVE + 236 字典 + 69 payload（37MB；先 INDEX 后单条，`rules/55`） |
+| 知识块 | 296（284 顶层 + 12 子目录；解释类 ≤12KB，查表类禁通读） |
+| 数据层 `kb/` | 664 CVE + 237 字典 + 69 payload（37MB；先 INDEX 后单条，`rules/55`） |
 | AGENTS.md（常驻） | 4.4KB |
-| rules 总/单篇 | 31.1KB / 1.2–3.3KB（rules/40 例外 7.4KB） |
-| SKILL.md | 1.5–3.3KB（全 ≤4KB） |
+| rules 总/单篇 | 30.8KB / 1.3–3.3KB（rules/40 例外 7.4KB） |
+| SKILL.md | 1.1–2.7KB（全 ≤4.5KB） |
+| 加载开销 | 会话固定 M1 10,795B（≤11KB）、首枪总开销 M2 16,284B（≤17.5KB） |
+| 层体检 | `tools/layer_audit.py` 七指标，6 项已入闸；自测 8/8 |
 | 引用/体积 | 已人工核对：无死链、无超限块、无竞赛/评分语境 |
 | 多 agent 合板 | `tools/clueboard_sync_check.py`（示例任务实测 PASS） |
 

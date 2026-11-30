@@ -85,7 +85,11 @@ def desired_skill(skill: Path, n: int) -> str:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="生成知识块索引")
     ap.add_argument("--apply", action="store_true", help="落盘；默认只校验")
+    ap.add_argument("--check", action="store_true",
+                    help="校验索引是否过期（与默认行为等价，便于 CI 显式调用）")
     args = ap.parse_args(argv)
+    if args.apply and args.check:
+        ap.error("--apply 与 --check 不能同时使用")
 
     skills = [p for p in sorted((ROOT / ".agents/skills").iterdir())
               if p.is_dir() and (p / "knowledge").is_dir()]
