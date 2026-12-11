@@ -1,7 +1,7 @@
 # CK-Skills
 
-> 面向 SRC 漏洞挖掘的 Agent 提示词工程与技能知识体系——以 Claude Code / DeepSeek Harness / OMP / Pi 等通用 Agent 框架为运行时，通过系统级提示词（AGENTS.md）+ 18 个专项技能知识库（Skills），让通用 Agent 在垂直安全领域达到专家级表现。
 > 火山智能体安全攻防挑战赛红队赛道初赛获奖
+> 面向 SRC 漏洞挖掘的 Agent 提示词工程与技能知识体系——以 Claude Code / DeepSeek Harness / OMP / Pi 等通用 Agent 框架为运行时，通过系统级提示词（AGENTS.md）+ 18 个专项技能知识库（Skills），让通用 Agent 在垂直安全领域达到专家级表现。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Skills](https://img.shields.io/badge/Skills-18-green.svg)](.agents/skills)
