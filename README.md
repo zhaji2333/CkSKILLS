@@ -10,7 +10,7 @@
 
 ## 📌 项目简介
 
-**使用本项目SKILL的渗透智能体平台[![Flotilla]](https://github.com/zhaji2333/Flotilla)，在火山智能体安全攻防挑战赛红队赛道初赛获奖**🎉
+🎉**使用本项目SKILL的渗透智能体平台[Flotilla](https://github.com/zhaji2333/Flotilla)，在火山智能体安全攻防挑战赛红队赛道初赛获奖**🎉
 针对通用 Agent 在垂直安全领域的三大痛点：
 
 - 方法论散、覆盖不全
