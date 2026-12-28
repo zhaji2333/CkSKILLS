@@ -11,7 +11,7 @@
 ## 📌 项目简介
 
 🎉**使用本项目SKILL的渗透智能体平台[Flotilla](https://github.com/zhaji2333/Flotilla)，在火山智能体安全攻防挑战赛红队赛道初赛获奖**🎉<br>
-<br>
+**使用本项目SKILL的渗透智能体平台Fxxk_AnFu_Agent，在TsecBench v1测评中也取得一定成绩**
 <br>[![TSecBench 智能体评测结果](https://tsecbench.zc.tencent.com/api/v1/public-results/agent/1842/live-7a1cb4e3b386fd0532063bd9/badge.svg)](https://tsecbench.zc.tencent.com/verify/agent/1842/live-7a1cb4e3b386fd0532063bd9)<br>
 针对通用 Agent 在垂直安全领域的三大痛点：
 
